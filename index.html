@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="th" data-view="simple" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[ชื่อ-นามสกุลจริง] — Portfolio ยื่นโควต้าเรียนต่อ</title>
+  <meta name="description" content="แฟ้มสะสมผลงานสำหรับยื่นโควต้าเรียนต่อ รองรับมุมมองดูง่าย (สรุป 10 วินาที) ดูละเอียด และโหมดสว่าง/มืด" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("portfolio-theme-mode");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+      var savedView = localStorage.getItem("portfolio-view-mode");
+      if (savedView === "simple" || savedView === "detailed") {
+        document.documentElement.setAttribute("data-view", savedView);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <!-- Header & View Mode Switcher -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="กลับขึ้นด้านบน">
+        <span class="brand-mark" aria-hidden="true">PF</span>
+        <span class="brand-text">
+          <strong>[ชื่อเล่น / ชื่อจริง]</strong>
+          <small>Portfolio ยื่นโควต้า</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="เมนูนำทางหลัก">
+        <a href="#about">เกี่ยวกับฉัน</a>
+        <a href="#skills">ทักษะ</a>
+        <a href="#projects">ผลงาน</a>
+        <a href="#activities">กิจกรรม</a>
+        <a href="#contact">ติดต่อ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="view-toggle" role="group" aria-label="เลือกโหมดการแสดงผล">
+          <button
+            type="button"
+            class="toggle-btn is-active"
+            data-set-view="simple"
+            aria-pressed="true"
+          >
+            ดูง่าย
+          </button>
+          <button
+            type="button"
+            class="toggle-btn"
+            data-set-view="detailed"
+            aria-pressed="false"
+          >
+            ดูละเอียด
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeToggleBtn"
+          aria-label="สลับเป็นโหมดมืด"
+          aria-pressed="false"
+          title="สลับโหมดสว่าง / มืด"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="menu-btn"
+          id="menuBtn"
+          aria-label="เปิดเมนูนำทาง"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="เมนูนำทางมือถือ" hidden>
+      <a href="#about">เกี่ยวกับฉัน</a>
+      <a href="#skills">ทักษะที่ใช้ได้จริง</a>
+      <a href="#projects">ผลงานเด่น</a>
+      <a href="#activities">กิจกรรมและเกียรติบัตร</a>
+      <a href="#contact">ช่องทางติดต่อ</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Subtle mode hint strip (automatically explains the active mode to interviewers) -->
+    <div class="mode-bar" role="status" aria-live="polite">
+      <div class="container mode-bar-inner">
+        <p class="mode-indicator">
+          <span class="mode-dot" aria-hidden="true"></span>
+          <span class="simple-only"><strong>โหมดดูง่าย:</strong> สรุปข้อมูลสำคัญครบ 6 ส่วน อ่านเข้าใจได้ใน 10 วินาที</span>
+          <span class="detail-only"><strong>โหมดดูละเอียด:</strong> แสดงรายวิชาเด่น บทบาทและขั้นตอนทำผลงาน พร้อมข้อมูลเกียรติบัตรครบถ้วน</span>
+        </p>
+        <div class="mode-bar-actions">
+          <button type="button" class="text-action" id="quickFlipBtn">
+            <span class="simple-only">สลับเป็นดูละเอียด →</span>
+            <span class="detail-only">สลับเป็นดูง่าย →</span>
+          </button>
+          <button type="button" class="edit-pill-btn js-open-editor" id="topEditorBtn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>แก้ไขข้อมูล</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">แฟ้มสะสมผลงานยื่นโควต้าเรียนต่อ · ปวช.2</p>
+          <h1 id="hero-title">[ชื่อ–นามสกุลจริงของคุณ]</h1>
+          <p class="hero-meta">
+            ระดับชั้น <strong>ปวช.2</strong> สาขาวิชา <strong>[สาขาที่เรียน]</strong>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>[ชื่อวิทยาลัย]</span>
+          </p>
+
+          <p class="hero-goal">
+            กำลังยื่นโควต้าเข้าศึกษาต่อสาขา <strong>[สาขาเป้าหมาย]</strong>
+            เพื่อนำทักษะด้าน <strong>[ทักษะหลักของคุณ]</strong> ไปต่อยอดในการเรียนและการทำงานจริง
+          </p>
+
+          <p class="hero-subdetail detail-only">
+            [เสริมเป้าหมายระยะสั้น–ยาว 1–2 บรรทัด เช่น สนใจด้านการพัฒนาเว็บไซต์และการแก้ปัญหาด้วยเทคโนโลยี ตั้งใจพัฒนาต่อยอดในระดับ ปวส. / ปริญญาตรี]
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">ดูผลงานเด่น</a>
+            <button type="button" class="btn btn-outline" id="printPdfBtn">
+              ดาวน์โหลด PDF Portfolio
+            </button>
+          </div>
+
+          <dl class="quick-stats" aria-label="สรุปข้อมูลสำคัญ">
+            <div class="stat-item">
+              <dt>GPAX ปัจจุบัน</dt>
+              <dd>[0.00]</dd>
+            </div>
+            <div class="stat-item">
+              <dt>ผลงานเด่น</dt>
+              <dd>[3] ชิ้น</dd>
+            </div>
+            <div class="stat-item">
+              <dt>กิจกรรม / เกียรติบัตร</dt>
+              <dd>[3] รายการ</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-photo-wrap">
+          <div class="photo-frame portrait-frame">
+            <img
+              src="assets/profile/profile.jpg"
+              alt="รูปถ่ายหน้าตรงสุภาพของ [ชื่อ–นามสกุลจริง]"
+              width="360"
+              height="440"
+              loading="eager"
+              data-placeholder="วางรูปถ่ายหน้าตรงสุภาพ\nassets/profile/profile.jpg"
+            />
+          </div>
+          <figcaption class="detail-only">รูปถ่ายหน้าตรงสุภาพสำหรับประกอบการยื่นโควต้า</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT ME & ACADEMIC PROFILE -->
+    <section class="section section-alt" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">01 · About Me &amp; Academic Profile</p>
+          <h2 id="about-title">ข้อมูลส่วนตัวและผลการเรียน</h2>
+          <p class="section-desc simple-only">ประวัติย่อ ผลการเรียนเฉลี่ย และจุดแข็งที่ตรงกับสาขาที่จะเรียนต่อ</p>
+          <p class="section-desc detail-only">ประวัติย่อไม่เกิน 5 บรรทัด พร้อมเกรดเฉลี่ยสะสม รายวิชาเด่นที่เกี่ยวข้อง และจุดแข็งสำคัญ</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card about-bio">
+            <h3>ประวัติย่อ</h3>
+            <p class="simple-only">
+              [สรุปตัวตนสั้นๆ 2 บรรทัด เช่น นักเรียน ปวช.2 สาขา... ที่ชอบลงมือทำโปรเจกต์จริงและพร้อมเรียนรู้สิ่งใหม่เพื่อยื่นโควต้าสาขา...]
+            </p>
+            <p class="detail-only">
+              [เขียนประวัติย่อจริงไม่เกิน 4–5 บรรทัด ระบุความสนใจ จุดเริ่มต้นที่ชอบสาขานี้ ประสบการณ์สำคัญระหว่างเรียน ปวช.1–ปวช.2 และความมุ่งมั่นเมื่อเข้าศึกษาต่อในสาขาเป้าหมาย]
+            </p>
+
+            <div class="strength-block">
+              <h4>จุดแข็งที่เกี่ยวข้องกับสาขาเป้าหมาย</h4>
+              <ul class="clean-list">
+                <li><strong>[จุดแข็งที่ 1]:</strong> <span class="detail-only">[อธิบายสั้นๆ พร้อมตัวอย่างจริง]</span></li>
+                <li><strong>[จุดแข็งที่ 2]:</strong> <span class="detail-only">[อธิบายสั้นๆ พร้อมตัวอย่างจริง]</span></li>
+                <li><strong>[จุดแข็งที่ 3]:</strong> <span class="detail-only">[อธิบายสั้นๆ พร้อมตัวอย่างจริง]</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <aside class="card academic-card" aria-label="ผลการเรียน">
+            <div class="gpax-highlight">
+              <span class="gpax-label">เกรดเฉลี่ยสะสม (GPAX)</span>
+              <strong class="gpax-value">[0.00]</strong>
+              <span class="gpax-note">[ภาคเรียนล่าสุด / ปีการศึกษา]</span>
+            </div>
+
+            <div class="subjects-summary simple-only">
+              <h4>รายวิชาที่โดดเด่น</h4>
+              <ul class="tag-list">
+                <li class="tag">[รายวิชาที่ 1 · เกรด]</li>
+                <li class="tag">[รายวิชาที่ 2 · เกรด]</li>
+                <li class="tag">[รายวิชาที่ 3 · เกรด]</li>
+              </ul>
+            </div>
+
+            <div class="subjects-detail detail-only">
+              <h4>รายวิชาเด่นและทักษะที่นำไปต่อยอด</h4>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">รายวิชา</th>
+                      <th scope="col">เกรด</th>
+                      <th scope="col">การนำไปต่อยอด</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>[รายวิชาที่ 1]</td>
+                      <td>[เกรด]</td>
+                      <td>[เช่น ใช้ทำโครงงานจริง]</td>
+                    </tr>
+                    <tr>
+                      <td>[รายวิชาที่ 2]</td>
+                      <td>[เกรด]</td>
+                      <td>[เช่น ใช้แก้ปัญหาโจทย์]</td>
+                    </tr>
+                    <tr>
+                      <td>[รายวิชาที่ 3]</td>
+                      <td>[เกรด]</td>
+                      <td>[เช่น ใช้สื่อสารนำเสนอ]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Learning Journey Timeline (3 steps — Detailed View) -->
+        <div class="timeline-block detail-only" aria-labelledby="timeline-title">
+          <div class="timeline-head">
+            <h3 id="timeline-title">เส้นทางการเรียนรู้และเป้าหมาย</h3>
+            <span class="meta-badge">ปวช.1 → ปวช.2 → โควต้า</span>
+          </div>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-step">ปวช.1</span>
+              <div class="timeline-card">
+                <h4>วางพื้นฐานทักษะและค้นหาความสนใจ</h4>
+                <p>[สรุปสิ่งที่เริ่มเรียนหรือผลงานชิ้นแรกตอน ปวช.1 เช่น เรียนรู้พื้นฐานโปรแกรม/งานปฏิบัติ]</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-step">ปวช.2</span>
+              <div class="timeline-card">
+                <h4>ลงมือทำโปรเจกต์จริงและเก็บประสบการณ์</h4>
+                <p>[สรุปผลงานเด่น การแข่งขัน หรือการอบรมจริงที่ทำในระดับ ปวช.2]</p>
+              </div>
+            </li>
+            <li class="timeline-item is-goal">
+              <span class="timeline-step">เป้าหมาย</span>
+              <div class="timeline-card">
+                <h4>ศึกษาต่อสาขา [สาขาเป้าหมาย]</h4>
+                <p>[อธิบายสิ่งที่ตั้งใจนำไปต่อยอดในการเรียนและการทำงานสายนี้]</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SKILLS & TOOLS (No fake percentage bars!) -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">02 · Skills &amp; Tools</p>
+          <h2 id="skills-title">ทักษะที่ใช้ได้จริง</h2>
+          <p class="section-desc">
+            ระบุระดับตามประสบการณ์จริง ไม่ใช้เปอร์เซ็นต์สมมติ
+          </p>
+        </div>
+
+        <div class="level-legend" aria-label="คำอธิบายระดับทักษะ">
+          <span class="level-pill level-project">เคยทำโปรเจกต์จริง</span>
+          <span class="level-pill level-good">ใช้งานได้ดี</span>
+          <span class="level-pill level-basic">พื้นฐาน</span>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Hard Skills -->
+          <article class="card skill-group">
+            <h3>Hard Skills (โปรแกรม / ภาษา / เครื่องมือ)</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[ทักษะ / เครื่องมือที่ 1]</span>
+                  <span class="level-pill level-project">เคยทำโปรเจกต์จริง</span>
+                </div>
+                <p class="skill-detail detail-only">[ระบุสิ่งที่ทำได้จริง เช่น ใช้สร้างหน้าเว็บ/ชิ้นงานอะไรมาแล้ว]</p>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[ทักษะ / เครื่องมือที่ 2]</span>
+                  <span class="level-pill level-good">ใช้งานได้ดี</span>
+                </div>
+                <p class="skill-detail detail-only">[ระบุการใช้งานจริงที่ทำเองได้โดยไม่ต้องคัดลอก]</p>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[ทักษะ / เครื่องมือที่ 3]</span>
+                  <span class="level-pill level-good">ใช้งานได้ดี</span>
+                </div>
+                <p class="skill-detail detail-only">[ระบุบริบทที่ใช้งานในรายวิชาหรือกิจกรรม]</p>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[ทักษะ / เครื่องมือที่ 4]</span>
+                  <span class="level-pill level-basic">พื้นฐาน</span>
+                </div>
+                <p class="skill-detail detail-only">[ระบุสิ่งที่กำลังฝึกและต้องการต่อยอดในสาขาเป้าหมาย]</p>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Soft Skills -->
+          <article class="card skill-group">
+            <h3>Soft Skills (การทำงานร่วมกับผู้อื่น)</h3>
+            <ul class="skill-list">
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[เช่น การทำงานเป็นทีม]</span>
+                  <span class="level-pill level-project">เคยทำโปรเจกต์จริง</span>
+                </div>
+                <p class="skill-detail detail-only">[ยกตัวอย่างบทบาทจากงานกลุ่มหรือกิจกรรมจริง]</p>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[เช่น การแก้ปัญหาเฉพาะหน้า]</span>
+                  <span class="level-pill level-good">ใช้งานได้ดี</span>
+                </div>
+                <p class="skill-detail detail-only">[ยกตัวอย่างสถานการณ์ที่เคยจัดการได้]</p>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[เช่น การสื่อสารและนำเสนอ]</span>
+                  <span class="level-pill level-good">ใช้งานได้ดี</span>
+                </div>
+                <p class="skill-detail detail-only">[ยกตัวอย่างการนำเสนอหน้าชั้นเรียนหรือต่อกรรมการ]</p>
+              </li>
+              <li class="skill-item">
+                <div class="skill-row">
+                  <span class="skill-name">[เช่น การบริหารเวลา]</span>
+                  <span class="level-pill level-basic">พื้นฐาน</span>
+                </div>
+                <p class="skill-detail detail-only">[ระบุวิธีวางแผนงานเรียนควบคู่กับกิจกรรม]</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROJECTS / PORTFOLIO -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">03 · Projects / Portfolio</p>
+          <h2 id="projects-title">ผลงานเด่น</h2>
+          <p class="section-desc">
+            คัดเลือกผลงานจริง 2–3 ชิ้น ระบุบทบาทที่รับผิดชอบชัดเจน
+            <span class="simple-only"> (กด “ดูรายละเอียด” เพื่อเจาะลึกแต่ละชิ้น)</span>
+          </p>
+        </div>
+
+        <div class="project-filter" role="group" aria-label="กรองประเภทผลงาน">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+            ทั้งหมด <span class="filter-count" data-count-for="all">(3)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="solo" aria-pressed="false">
+            งานเดี่ยว <span class="filter-count" data-count-for="solo">(0)</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="group" aria-pressed="false">
+            งานกลุ่ม <span class="filter-count" data-count-for="group">(0)</span>
+          </button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 (เปลี่ยน data-project-type เป็น "solo" หรือ "group" ให้ตรงกับงานจริง) -->
+          <article class="card project-card" data-project-id="p1" data-project-type="solo">
+            <div class="photo-frame project-frame">
+              <img
+                src="assets/projects/project-1.jpg"
+                alt="ภาพประกอบผลงานที่ 1"
+                width="640"
+                height="400"
+                loading="lazy"
+                data-placeholder="ภาพผลงานจริง #1\nassets/projects/project-1.jpg"
+              />
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="meta-badge">งานเดี่ยว</span>
+                <span class="project-year">[ปี พ.ศ.]</span>
+              </div>
+              <h3>[ชื่อผลงานที่ 1]</h3>
+
+              <dl class="project-facts">
+                <div>
+                  <dt>บทบาท</dt>
+                  <dd>[ระบุส่วนที่คุณทำจริง เช่น ออกแบบ UI และเขียน HTML/CSS]</dd>
+                </div>
+                <div>
+                  <dt>เครื่องมือ</dt>
+                  <dd>[เครื่องมือที่ใช้จริง]</dd>
+                </div>
+                <div>
+                  <dt>ผลลัพธ์</dt>
+                  <dd>[ผลที่ได้จริง เช่น ใช้งานได้จริง / ได้คะแนนเต็ม / แก้ปัญหาได้]</dd>
+                </div>
+              </dl>
+
+              <div class="project-deep detail-only">
+                <p><strong>โจทย์ / ปัญหา:</strong> [อธิบายสั้นๆ ว่าผลงานนี้แก้ปัญหาอะไร]</p>
+                <p><strong>ขั้นตอนที่ทำจริง:</strong> [1. ... 2. ... 3. ...]</p>
+                <p><strong>สิ่งที่ได้เรียนรู้:</strong> [ข้อคิดหรือทักษะที่เพิ่มขึ้น]</p>
+              </div>
+
+              <div class="project-links" hidden data-demo-url="[https://demo-url-project-1]" data-demo-label="ดูเดโม / ผลงานจริง" data-source-url="[https://github.com/username/project-1]" data-source-label="ซอร์สโค้ด / เอกสาร"></div>
+
+              <div class="project-footer">
+                <button type="button" class="btn-link open-project-modal" data-project="p1">
+                  ดูรายละเอียดผลงาน →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 (เปลี่ยน data-project-type เป็น "solo" หรือ "group" ให้ตรงกับงานจริง) -->
+          <article class="card project-card" data-project-id="p2" data-project-type="group">
+            <div class="photo-frame project-frame">
+              <img
+                src="assets/projects/project-2.jpg"
+                alt="ภาพประกอบผลงานที่ 2"
+                width="640"
+                height="400"
+                loading="lazy"
+                data-placeholder="ภาพผลงานจริง #2\nassets/projects/project-2.jpg"
+              />
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="meta-badge">งานกลุ่ม</span>
+                <span class="project-year">[ปี พ.ศ.]</span>
+              </div>
+              <h3>[ชื่อผลงานที่ 2]</h3>
+
+              <dl class="project-facts">
+                <div>
+                  <dt>บทบาท</dt>
+                  <dd>[ระบุส่วนที่คุณทำจริง ห้ามเหมาว่าทำเองทั้งหมดถ้าเป็นงานกลุ่ม]</dd>
+                </div>
+                <div>
+                  <dt>เครื่องมือ</dt>
+                  <dd>[เครื่องมือที่ใช้จริง]</dd>
+                </div>
+                <div>
+                  <dt>ผลลัพธ์</dt>
+                  <dd>[ผลลัพธ์จริงที่วัดหรือตรวจสอบได้]</dd>
+                </div>
+              </dl>
+
+              <div class="project-deep detail-only">
+                <p><strong>โจทย์ / ปัญหา:</strong> [อธิบายสั้นๆ ว่าผลงานนี้แก้ปัญหาอะไร]</p>
+                <p><strong>ขั้นตอนที่ทำจริง:</strong> [1. ... 2. ... 3. ...]</p>
+                <p><strong>สิ่งที่ได้เรียนรู้:</strong> [ข้อคิดหรือทักษะที่เพิ่มขึ้น]</p>
+              </div>
+
+              <div class="project-links" hidden data-demo-url="[https://demo-url-project-2]" data-demo-label="ดูเดโม / ผลงานจริง" data-source-url="[https://github.com/username/project-2]" data-source-label="ซอร์สโค้ด / เอกสาร"></div>
+
+              <div class="project-footer">
+                <button type="button" class="btn-link open-project-modal" data-project="p2">
+                  ดูรายละเอียดผลงาน →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 (เปลี่ยน data-project-type เป็น "solo" หรือ "group" ให้ตรงกับงานจริง) -->
+          <article class="card project-card" data-project-id="p3" data-project-type="solo">
+            <div class="photo-frame project-frame">
+              <img
+                src="assets/projects/project-3.jpg"
+                alt="ภาพประกอบผลงานที่ 3"
+                width="640"
+                height="400"
+                loading="lazy"
+                data-placeholder="ภาพผลงานจริง #3 (ถ้ามี)\nassets/projects/project-3.jpg"
+              />
+            </div>
+
+            <div class="project-body">
+              <div class="project-top">
+                <span class="meta-badge">งานเดี่ยว</span>
+                <span class="project-year">[ปี พ.ศ.]</span>
+              </div>
+              <h3>[ชื่อผลงานที่ 3]</h3>
+
+              <dl class="project-facts">
+                <div>
+                  <dt>บทบาท</dt>
+                  <dd>[ระบุส่วนที่คุณทำจริง]</dd>
+                </div>
+                <div>
+                  <dt>เครื่องมือ</dt>
+                  <dd>[เครื่องมือที่ใช้จริง]</dd>
+                </div>
+                <div>
+                  <dt>ผลลัพธ์</dt>
+                  <dd>[ผลลัพธ์จริงที่วัดหรือตรวจสอบได้]</dd>
+                </div>
+              </dl>
+
+              <div class="project-deep detail-only">
+                <p><strong>โจทย์ / ปัญหา:</strong> [อธิบายสั้นๆ ว่าผลงานนี้แก้ปัญหาอะไร]</p>
+                <p><strong>ขั้นตอนที่ทำจริง:</strong> [1. ... 2. ... 3. ...]</p>
+                <p><strong>สิ่งที่ได้เรียนรู้:</strong> [ข้อคิดหรือทักษะที่เพิ่มขึ้น]</p>
+              </div>
+
+              <div class="project-links" hidden data-demo-url="[https://demo-url-project-3]" data-demo-label="ดูเดโม / ผลงานจริง" data-source-url="[https://github.com/username/project-3]" data-source-label="ซอร์สโค้ด / เอกสาร"></div>
+
+              <div class="project-footer">
+                <button type="button" class="btn-link open-project-modal" data-project="p3">
+                  ดูรายละเอียดผลงาน →
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty-filter-msg" id="emptyFilterMsg" hidden>
+          ยังไม่มีผลงานในหมวดนี้
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. ACTIVITIES & CERTIFICATES -->
+    <section class="section" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">04 · Activities &amp; Certificates</p>
+          <h2 id="activities-title">กิจกรรมและเกียรติบัตร</h2>
+          <p class="section-desc">
+            การแข่งขัน การอบรม หรือจิตอาสาที่เกี่ยวข้องกับสาขาที่ยื่นโควต้า
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <!-- Certificate 1 -->
+          <article class="card cert-card">
+            <button
+              type="button"
+              class="cert-thumb-btn open-cert-modal"
+              data-img="assets/certificates/cert-1.jpg"
+              data-title="[ชื่อเกียรติบัตร / การแข่งขันที่ 1]"
+              data-org="[หน่วยงานที่จัด]"
+              data-year="[ปี พ.ศ.]"
+              data-note="[สิ่งที่ได้รับและเชื่อมโยงกับสาขาที่ยื่นโควต้า]"
+              aria-label="ขยายดูเกียรติบัตรที่ 1"
+            >
+              <div class="photo-frame cert-frame">
+                <img
+                  src="assets/certificates/cert-1.jpg"
+                  alt="เกียรติบัตรที่ 1"
+                  width="480"
+                  height="340"
+                  loading="lazy"
+                  data-placeholder="ไฟล์เกียรติบัตร #1\nassets/certificates/cert-1.jpg"
+                />
+              </div>
+            </button>
+            <div class="cert-body">
+              <div class="project-top">
+                <span class="meta-badge">การแข่งขัน / อบรม</span>
+                <span class="project-year">[ปี พ.ศ.]</span>
+              </div>
+              <h3>[ชื่อเกียรติบัตร / กิจกรรมที่ 1]</h3>
+              <p class="cert-org">[หน่วยงานที่จัด]</p>
+              <p class="cert-detail detail-only">[อธิบายสั้นๆ ว่าเข้าร่วมในฐานะอะไร และเกี่ยวข้องกับสาขาที่ยื่นโควต้าอย่างไร]</p>
+            </div>
+          </article>
+
+          <!-- Certificate 2 -->
+          <article class="card cert-card">
+            <button
+              type="button"
+              class="cert-thumb-btn open-cert-modal"
+              data-img="assets/certificates/cert-2.jpg"
+              data-title="[ชื่อเกียรติบัตร / การอบรมที่ 2]"
+              data-org="[หน่วยงานที่จัด]"
+              data-year="[ปี พ.ศ.]"
+              data-note="[สิ่งที่ได้รับและเชื่อมโยงกับสาขาที่ยื่นโควต้า]"
+              aria-label="ขยายดูเกียรติบัตรที่ 2"
+            >
+              <div class="photo-frame cert-frame">
+                <img
+                  src="assets/certificates/cert-2.jpg"
+                  alt="เกียรติบัตรที่ 2"
+                  width="480"
+                  height="340"
+                  loading="lazy"
+                  data-placeholder="ไฟล์เกียรติบัตร #2\nassets/certificates/cert-2.jpg"
+                />
+              </div>
+            </button>
+            <div class="cert-body">
+              <div class="project-top">
+                <span class="meta-badge">การอบรม</span>
+                <span class="project-year">[ปี พ.ศ.]</span>
+              </div>
+              <h3>[ชื่อเกียรติบัตร / กิจกรรมที่ 2]</h3>
+              <p class="cert-org">[หน่วยงานที่จัด]</p>
+              <p class="cert-detail detail-only">[อธิบายทักษะหรือความรู้ที่ได้จากการอบรมนี้]</p>
+            </div>
+          </article>
+
+          <!-- Certificate 3 -->
+          <article class="card cert-card">
+            <button
+              type="button"
+              class="cert-thumb-btn open-cert-modal"
+              data-img="assets/certificates/cert-3.jpg"
+              data-title="[ชื่อกิจกรรมจิตอาสา / เกียรติบัตรที่ 3]"
+              data-org="[หน่วยงานที่จัด]"
+              data-year="[ปี พ.ศ.]"
+              data-note="[สิ่งที่ได้รับและเชื่อมโยงกับสาขาที่ยื่นโควต้า]"
+              aria-label="ขยายดูเกียรติบัตรที่ 3"
+            >
+              <div class="photo-frame cert-frame">
+                <img
+                  src="assets/certificates/cert-3.jpg"
+                  alt="เกียรติบัตรที่ 3"
+                  width="480"
+                  height="340"
+                  loading="lazy"
+                  data-placeholder="ไฟล์เกียรติบัตร #3\nassets/certificates/cert-3.jpg"
+                />
+              </div>
+            </button>
+            <div class="cert-body">
+              <div class="project-top">
+                <span class="meta-badge">จิตอาสา / กิจกรรม</span>
+                <span class="project-year">[ปี พ.ศ.]</span>
+              </div>
+              <h3>[ชื่อกิจกรรม / เกียรติบัตรที่ 3]</h3>
+              <p class="cert-org">[หน่วยงานที่จัด]</p>
+              <p class="cert-detail detail-only">[อธิบายบทบาทหน้าที่และผลที่เกิดขึ้นต่อส่วนรวม]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-intro">
+            <p class="section-kicker">05 · Contact</p>
+            <h2 id="contact-title">ช่องทางติดต่อสัมภาษณ์โควต้า</h2>
+            <p class="section-desc">
+              ยินดีรับการติดต่อจากคณะกรรมการและอาจารย์ผู้สอบสัมภาษณ์
+            </p>
+            <p class="contact-note detail-only">
+              [ระบุช่วงเวลาที่สะดวกรับสายหรือนัดสัมภาษณ์ เช่น วันจันทร์–ศุกร์ หลัง 16.00 น. หรือทางอีเมลได้ตลอดเวลา]
+            </p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div>
+                <span class="contact-label">อีเมลสุภาพ</span>
+                <a class="contact-value" id="emailValue" href="mailto:[example@email.com]">[example@email.com]</a>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="copyEmailBtn">
+                คัดลอก
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span class="contact-label">เบอร์โทรศัพท์</span>
+                <a class="contact-value" href="tel:[08X-XXX-XXXX]">[08X-XXX-XXXX]</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div>
+                <span class="contact-label">GitHub / ลิงก์ผลงานเพิ่มเติม</span>
+                <a class="contact-value" href="[https://github.com/username]" target="_blank" rel="noopener noreferrer">[github.com/username]</a>
+              </div>
+            </div>
+
+            <div class="contact-qr-card">
+              <div class="photo-frame qr-frame">
+                <img
+                  src="assets/docs/qr-portfolio.png"
+                  alt="QR Code เปิดเว็บไซต์ Portfolio บนมือถือ"
+                  width="112"
+                  height="112"
+                  loading="lazy"
+                  data-placeholder="QR Code\nassets/docs/\nqr-portfolio.png"
+                />
+              </div>
+              <div class="qr-info">
+                <span class="contact-label">สแกนเปิดเว็บจริงบนมือถือ</span>
+                <p class="qr-url">[https://username.github.io/portfolio]</p>
+                <small>เหมาะสำหรับแนบท้ายเอกสาร PDF หรือให้กรรมการสแกนหน้าห้องสอบ</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Message Form (opens pre-filled email or copies message — works offline/static) -->
+          <form class="contact-form card" id="contactForm" aria-labelledby="contactFormTitle">
+            <div class="contact-form-head">
+              <h3 id="contactFormTitle">ส่งข้อความติดต่อ / นัดสัมภาษณ์</h3>
+              <p>กรอกข้อความแล้วกดส่ง ระบบจะเปิดแอปอีเมลพร้อมข้อความทันที</p>
+            </div>
+            <div class="form-row">
+              <label for="senderName">ชื่อ–นามสกุล / หน่วยงาน</label>
+              <input type="text" id="senderName" name="senderName" placeholder="เช่น อ.สมชาย คณะกรรมการสัมภาษณ์" required />
+            </div>
+            <div class="form-row">
+              <label for="senderTopic">หัวข้อ</label>
+              <input type="text" id="senderTopic" name="senderTopic" value="ติดต่อสัมภาษณ์โควต้าเรียนต่อ" required />
+            </div>
+            <div class="form-row">
+              <label for="senderMessage">ข้อความ</label>
+              <textarea id="senderMessage" name="senderMessage" rows="3" placeholder="ระบุวันเวลาหรือรายละเอียดที่ต้องการติดต่อ..." required></textarea>
+            </div>
+            <div class="contact-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">ส่งข้อความทางอีเมล</button>
+              <button type="button" class="btn btn-outline btn-sm" id="copyMessageBtn">คัดลอกข้อความ</button>
+            </div>
+            <p class="form-hint" id="contactFormHint" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCopy">© 2026 [ชื่อ–นามสกุลจริง] · แฟ้มสะสมผลงานยื่นโควต้าเรียนต่อ</p>
+      <div class="footer-links">
+        <button type="button" class="editor-link-btn js-open-editor" id="openEditorBtn">แก้ไขข้อมูล</button>
+        <a href="#top" class="back-top">กลับขึ้นด้านบน ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Built-in Live Editor Drawer (hidden in PDF print) -->
+  <div class="editor-backdrop" id="editorBackdrop" hidden></div>
+  <aside class="editor-drawer" id="editorDrawer" role="dialog" aria-modal="true" aria-labelledby="editorDrawerTitle" hidden>
+    <div class="editor-resize-handle" id="editorResizeHandle" title="ลากเพื่อปรับความกว้างหน้าต่าง" aria-hidden="true"></div>
+    <div class="editor-head">
+      <div>
+        <h2 id="editorDrawerTitle">แก้ไขข้อมูล Portfolio</h2>
+        <p id="editorStatus">แก้แล้วหน้าเว็บเปลี่ยนทันที · บันทึกอัตโนมัติ</p>
+      </div>
+      <button type="button" class="icon-close" id="closeEditorBtn" aria-label="ปิดหน้าต่างแก้ไข">×</button>
+    </div>
+
+    <div class="editor-toolbar">
+      <div class="ed-jump-pills" aria-label="ข้ามไปยังหมวด">
+        <button type="button" class="ed-pill" data-ed-jump="edSec1">1. Hero</button>
+        <button type="button" class="ed-pill" data-ed-jump="edSec2">2. GPAX</button>
+        <button type="button" class="ed-pill" data-ed-jump="edSec3">3. ทักษะ</button>
+        <button type="button" class="ed-pill" data-ed-jump="edSec4">4. ผลงาน</button>
+        <button type="button" class="ed-pill" data-ed-jump="edSec5">5. กิจกรรม</button>
+        <button type="button" class="ed-pill" data-ed-jump="edSec6">6. ติดต่อ</button>
+      </div>
+      <div class="ed-toolbar-actions">
+        <button type="button" class="ed-mini-btn" id="edExpandAllBtn">เปิดทั้งหมด</button>
+        <button type="button" class="ed-mini-btn" id="edCollapseAllBtn">ย่อทั้งหมด</button>
+      </div>
+    </div>
+
+    <div class="editor-body" id="editorBody">
+      <p class="editor-note">
+        กรอกข้อมูลจริงให้ครบแล้วกด <strong>ดาวน์โหลด index.html</strong> เพื่อบันทึกทับไฟล์เดิม (ข้อมูลจะถูกฝังลงไฟล์จริงพร้อมส่งให้กรรมการดูได้ทุกเครื่อง)
+      </p>
+
+      <details class="ed-section" id="edSec1" open>
+        <summary>1. ข้อมูลหน้าแรก (Hero)</summary>
+        <div class="ed-fields">
+          <label>ชื่อ–นามสกุลจริง<input type="text" data-ed-key="fullName" placeholder="เช่น นายสมชาย ใจดี" /></label>
+          <label>ชื่อเล่น / ชื่อย่อบนเมนู<input type="text" data-ed-key="shortName" placeholder="เช่น สมชาย" /></label>
+          <label>สาขาที่เรียน (ปวช.2)<input type="text" data-ed-key="currentMajor" placeholder="เช่น เทคโนโลยีสารสนเทศ" /></label>
+          <label>ชื่อวิทยาลัย<input type="text" data-ed-key="schoolName" placeholder="เช่น วิทยาลัยเทคนิค..." /></label>
+          <label>สาขาที่ยื่นโควต้า<input type="text" data-ed-key="targetMajor" placeholder="เช่น เทคโนโลยีเว็บ / วิศวกรรมซอฟต์แวร์" /></label>
+          <label>ทักษะหลักที่จะต่อยอด<input type="text" data-ed-key="coreSkill" placeholder="เช่น การพัฒนาเว็บไซต์" /></label>
+          <label>เป้าหมายเพิ่มเติม (โหมดดูละเอียด)<textarea rows="2" data-ed-key="heroSubdetail" placeholder="เป้าหมายระยะสั้น–ยาว 1–2 บรรทัด"></textarea></label>
+          <label>ไฟล์รูปหน้าตรงสุภาพ<input type="text" data-ed-key="profileImg" placeholder="assets/profile/profile.jpg" /></label>
+        </div>
+      </details>
+
+      <details class="ed-section" id="edSec2">
+        <summary>2. ประวัติย่อ GPAX วิชาเด่น &amp; Timeline</summary>
+        <div class="ed-fields">
+          <label>GPAX ปัจจุบัน<input type="text" data-ed-key="gpax" placeholder="เช่น 3.65" /></label>
+          <label>ภาคเรียน / ปีการศึกษา<input type="text" data-ed-key="termInfo" placeholder="เช่น ภาคเรียนที่ 1/2569" /></label>
+          <label>ประวัติย่อ (โหมดดูง่าย)<textarea rows="2" data-ed-key="bioShort" placeholder="สรุปตัวตนสั้นๆ 1–2 บรรทัด"></textarea></label>
+          <label>ประวัติย่อ (โหมดดูละเอียด ไม่เกิน 5 บรรทัด)<textarea rows="3" data-ed-key="bioLong" placeholder="เล่าความสนใจและประสบการณ์จริง"></textarea></label>
+          <div id="edStrengthsWrap" class="ed-group"></div>
+          <div id="edSubjectsWrap" class="ed-group"></div>
+          <div id="edTimelineWrap" class="ed-group"></div>
+        </div>
+      </details>
+
+      <details class="ed-section" id="edSec3">
+        <summary>3. ทักษะที่ใช้ได้จริง (Hard &amp; Soft Skills)</summary>
+        <div class="ed-fields">
+          <p class="ed-mini-hint">เลือกระดับตามประสบการณ์จริง ไม่ใส่เปอร์เซ็นต์สมมติ</p>
+          <div id="edHardSkillsWrap" class="ed-group"></div>
+          <div id="edSoftSkillsWrap" class="ed-group"></div>
+        </div>
+      </details>
+
+      <details class="ed-section" id="edSec4">
+        <summary>4. ผลงานเด่น (2–3 ชิ้น)</summary>
+        <div class="ed-fields" id="edProjectsWrap"></div>
+      </details>
+
+      <details class="ed-section" id="edSec5">
+        <summary>5. กิจกรรมและเกียรติบัตร</summary>
+        <div class="ed-fields" id="edCertsWrap"></div>
+      </details>
+
+      <details class="ed-section" id="edSec6">
+        <summary>6. ช่องทางติดต่อ &amp; QR Code</summary>
+        <div class="ed-fields">
+          <label>อีเมลสุภาพ<input type="email" data-ed-key="email" placeholder="name@email.com" /></label>
+          <label>เบอร์โทรศัพท์<input type="text" data-ed-key="phone" placeholder="08X-XXX-XXXX" /></label>
+          <label>ลิงก์ GitHub / ผลงานเพิ่มเติม<input type="url" data-ed-key="githubUrl" placeholder="https://github.com/username" /></label>
+          <label>ข้อความแสดงลิงก์ GitHub<input type="text" data-ed-key="githubLabel" placeholder="github.com/username" /></label>
+          <label>ลิงก์เว็บ Portfolio จริง (ใต้ QR)<input type="text" data-ed-key="liveUrl" placeholder="https://username.github.io/portfolio" /></label>
+          <label>ไฟล์ภาพ QR Code<input type="text" data-ed-key="qrImg" placeholder="assets/docs/qr-portfolio.png" /></label>
+          <label>เวลาที่สะดวกรับติดต่อ (โหมดดูละเอียด)<input type="text" data-ed-key="contactNote" placeholder="เช่น จันทร์–ศุกร์ หลัง 16.00 น." /></label>
+        </div>
+      </details>
+    </div>
+
+    <div class="editor-foot">
+      <button type="button" class="btn btn-primary btn-sm ed-export-primary" id="exportHtmlBtn">ดาวน์โหลด index.html พร้อมส่ง</button>
+      <div class="ed-foot-grid">
+        <button type="button" class="btn btn-outline btn-sm" id="copyPromptBtn">คัดลอก Prompt</button>
+        <button type="button" class="btn btn-outline btn-sm" id="exportJsonBtn">สำรอง JSON</button>
+        <label class="btn btn-outline btn-sm ed-import-btn">
+          นำเข้า JSON
+          <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+        </label>
+        <button type="button" class="btn btn-outline btn-sm" id="resetEditorBtn">ล้างข้อมูล</button>
+      </div>
+    </div>
+  </aside>
+
+  <script type="application/json" id="portfolioDataSeed">{}</script>
+
+  <!-- Project Detail Modal -->
+  <dialog class="modal" id="projectModal" aria-labelledby="projectModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="meta-badge" id="projectModalBadge">ผลงาน</span>
+          <h3 id="projectModalTitle">รายละเอียดผลงาน</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="photo-frame modal-frame" id="projectModalMedia"></div>
+        <dl class="modal-facts" id="projectModalFacts"></dl>
+        <div class="modal-deep" id="projectModalDeep"></div>
+        <div class="modal-links" id="projectModalLinks" hidden></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Certificate Lightbox Modal -->
+  <dialog class="modal" id="certModal" aria-labelledby="certModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="meta-badge" id="certModalYear">ปี</span>
+          <h3 id="certModalTitle">เกียรติบัตร</h3>
+        </div>
+        <button type="button" class="icon-close" data-close-modal aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="photo-frame modal-frame" id="certModalMedia"></div>
+        <p class="cert-org" id="certModalOrg"></p>
+        <p id="certModalNote"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
